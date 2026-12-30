@@ -10,6 +10,15 @@
   const period = 7500
   let active = 0, requested = 0, timer, sequence = 0
   let paused = reduced.matches || Boolean(navigator.connection && navigator.connection.saveData)
+  const saved=history.state && history.state.banshanGallery
+  if(saved && saved.paused)paused=true
+  function remember(){
+    try{
+      const old=history.state && history.state.banshanGallery
+      if(old && old.index===active && old.paused===paused)return
+      history.replaceState({...history.state,banshanGallery:{index:active,paused}},'')
+    }catch(e){ /* Some embedded browsers restrict history access. */ }
+  }
   let visible = true
   const images = frames.map(frame => frame.querySelector('img'))
   const pending = new Map()
@@ -53,6 +62,7 @@
     gallery.classList.remove('playing')
     gallery.classList.toggle('paused', paused)
     toggle.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播')
+    if(!reel.hidden)remember()
     if (drag || paused || document.hidden || !visible || reel.hidden) return
     void reel.offsetWidth
     gallery.classList.add('playing')
@@ -78,7 +88,15 @@
       if (token !== sequence) return
       if (!ready) continue
       const prior = active
-      if (target !== prior) gallery.classList.add('switched')
+      if (target !== prior) {
+        gallery.classList.add('switched')
+        gallery.classList.toggle('settle',!gallery.style.getPropertyValue('--blend'))
+        const count=gallery.querySelector('.count')
+        if(!reduced.matches && count.animate){
+          count.getAnimations().forEach(a=>a.cancel())
+          count.animate([{opacity:.4,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
+        }
+      }
       active = target
       frames.forEach((frame, i) => {
         frame.classList.toggle('previous', i === prior && prior !== active)
@@ -131,7 +149,7 @@
     if (preview) {
       preview.style.removeProperty('opacity')
       preview.style.removeProperty('z-index')
-      if (commit) {
+      if (commit && !reduced.matches) {
         gallery.style.setProperty('--blend',String(amount))
       } else if (!reduced.matches && preview.animate) {
         preview.animate([{opacity:amount,zIndex:2},{opacity:0,zIndex:2}],
@@ -151,11 +169,17 @@
     if(!drag||e.pointerId!==drag.id)return
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
     if(!drag.step && (Math.abs(dx)<5 || Math.abs(dx)<1.4*Math.abs(dy)))return
-    if(!drag.step){sequence++;requested=active}
+    if(!drag.step){
+      sequence++;requested=active
+      gallery.classList.remove('settle')
+      gallery.style.removeProperty('--blend')
+    }
     const step=dx<0?1:-1
     const index=next(active+step)
     if(drag.step!==step){
       if(drag.preview)drag.preview.removeAttribute('style')
+      const frame=frames[index]
+      if(frame.getAnimations)frame.getAnimations().forEach(a=>a.cancel())
       drag.preview=null
       drag.step=step
       load(index)
@@ -196,7 +220,7 @@
   })
   window.addEventListener('pageshow', e => { if (e.persisted) resume() })
   if (reduced.addEventListener) reduced.addEventListener('change', e => {
-    if (e.matches) { paused = true; schedule() }
+    if (e.matches) { paused = true; gallery.style.removeProperty('--blend'); schedule() }
   })
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -211,5 +235,5 @@
       if (reel.hidden && !pending.size && !document.hidden && visible) show(i)
     })
   })
-  show(0)
+  show(saved && frames[saved.index] ? saved.index : 0)
 })()

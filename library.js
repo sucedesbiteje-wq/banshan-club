@@ -1,4 +1,5 @@
 ;(() => {
+if(window.__caseCarousel)return
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const rail=document.querySelector('.subjects')
 if(rail){
@@ -16,6 +17,34 @@ if(rail){
  rail.addEventListener('scroll',edgeFade,{passive:true})
  let current=buttons[0]
  let animations=[]
+ function cancelMotion(){
+  animations.forEach(a=>a.cancel())
+  animations=[]
+ }
+ if(motion.addEventListener)motion.addEventListener('change',cancelMotion)
+ // Preserve native details and keyboard semantics on engines without auto-height transitions.
+ if(!CSS.supports('interpolate-size','allow-keywords') && Element.prototype.animate){
+  for(const details of library.querySelectorAll('details')){
+   const summary=details.querySelector('summary')
+   let running,expanded
+   summary.addEventListener('click',e=>{
+    if(motion.matches || e.defaultPrevented || e.target.closest('a,button'))return
+    e.preventDefault()
+    const from=details.getBoundingClientRect().height
+    expanded=running ? !expanded : !details.open
+    if(running)running.cancel()
+    details.open=true
+    const to=expanded ? details.offsetHeight : summary.offsetHeight
+    details.style.overflow='hidden'
+    running=details.animate([{height:from+'px'},{height:to+'px'}],{duration:expanded?440:300,easing:'cubic-bezier(.16,.82,.22,1)'})
+    running.onfinish=()=>{
+     details.open=expanded
+     details.style.removeProperty('overflow')
+     running=null
+    }
+   })
+  }
+ }
  function position(scroll=false){
   if(filters.classList.contains('expanded')) return
   const horizontal=mobile.matches
@@ -66,24 +95,24 @@ if(rail){
   disclosure(false)
   if(!changed)return
   if(!restore)remember(btn)
-  animations.forEach(a=>a.cancel())
-  animations=[]
+  cancelMotion()
   const visible=articles.filter(article=>{
    article.hidden=btn!==buttons[0]&&article.dataset.cat!==btn.textContent
    return !article.hidden
   })
   output.textContent=visible.length+(filters.classList.contains('topic')?' 个问题':' 篇')
   if(restore)return
-  if(library.getBoundingClientRect().top<0)library.scrollIntoView({block:'start'})
+  const top=library.getBoundingClientRect().top
+  if(top<0)library.scrollIntoView({block:'start',behavior:motion.matches||top < -innerHeight?'auto':'smooth'})
   if(motion.matches||!marker.animate)return
   const axis=mobile.matches?'scaleX':'scaleY'
   animations.push(marker.animate([1,.95,1.06,1].map((v,i)=>({transformOrigin:'center',offset:[0,.15,.7,1][i],opacity:[.9,.75,1,1][i],transform:axis+'('+v+')'})),{duration:300,composite:'add',easing:'ease-out'}))
   animations.push(output.animate([{opacity:.25},{opacity:1}],{duration:300,delay:50,fill:'backwards'}))
-  visible.slice(0,7).forEach((row,i)=>{
+  visible.slice(0,5).forEach((row,i)=>{
    animations.push(row.animate([
-    {opacity:.38,transform:'translateY(8px)'},
+    {opacity:.56,transform:'translateY(6px)'},
     {opacity:1,transform:'translateY(0)'}
-   ],{duration:750,delay:40*i,easing:'cubic-bezier(.16,.82,.22,1)',fill:'backwards'}))
+   ],{duration:460,delay:38*i,easing:'cubic-bezier(.16,.82,.22,1)',fill:'backwards'}))
   })
  }
  buttons.forEach((btn,i)=>{

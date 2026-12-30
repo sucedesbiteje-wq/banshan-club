@@ -1,46 +1,56 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>半山会 · 服务方案 | 企业 AI 落地</title><link rel="icon" type="image/svg+xml" href="banshan-icon.svg?v=fa45c3ba66a6"><style>/* Shared type and masthead. The system stack works without remote fonts. */
+<html lang="zh-CN"><head><meta name="site-version" content="834dddc3d6325c7f"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半山会 · 服务方案 | FDE 入企、企业 AI 落地与老板课程</title><link rel="icon" type="image/svg+xml" href="banshan-icon.svg?v=fa45c3ba66a6"><style>/* Shared type and masthead. The system stack works without remote fonts. */
 :root{
- --ink:#1d1d1f;--muted:#626267;--gold:#86592e;--blue:#0066cc;--line:#d9d9de;
+ --brand-ink:#202c24;--brand-bronze:#905e29;--brand-rule:#d7d4c9;--brand-muted:#62695e;
+ --ink:#202c24;--muted:#62695e;--gold:#86592e;--blue:#905e29;--line:#d7d4c9;
  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
- --serif:var(--sans);--pad:max(6.25vw,(100vw - 1216px)/2);
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --pad:max(6.25vw,(100vw - 1216px)/2);
  --light:300ms;--panel:750ms;--glide:cubic-bezier(.16,.82,.22,1);--ease:var(--glide);--bar:64px;
 }
 *{box-sizing:border-box}
-html{background:white;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;color:var(--ink);background:white;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+html{background:#faf8f2;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#faf8f2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 main{margin-inline:var(--pad);flex:1;min-width:0}
 a,button,summary{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 a,button{transition:color .2s,background .2s}
 a:hover,summary:hover{color:var(--blue)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #905e29;outline-offset:3px}
 button{appearance:none;padding:0;font:inherit;background:none;border:0}
-h1,h2,h3,strong{font-family:var(--sans);line-height:1.25;margin:0;letter-spacing:-.02em;font-weight:600}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;margin:0;letter-spacing:.012em;font-weight:600}
+strong{font-family:var(--sans);line-height:1.25;font-weight:600}
 p{color:var(--muted);margin:10px 0 0;text-wrap:pretty}
 small{color:var(--muted)}
 header,footer,nav,.logo,.cta{display:flex;align-items:center}
 header,footer{padding-inline:var(--pad);justify-content:space-between}
 header{
  position:sticky;top:0;height:var(--bar);z-index:10;flex:none;
- background:rgba(255,255,255,.96);transition:background .3s,box-shadow .3s
+ background:rgba(250,248,242,.96);transition:background .3s,box-shadow .3s
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- header{background:#ffffffd9;backdrop-filter:saturate(175%) blur(20px);-webkit-backdrop-filter:saturate(175%) blur(20px)}
+ header{background:#faf8f2d9;backdrop-filter:saturate(160%) blur(20px);-webkit-backdrop-filter:saturate(160%) blur(20px)}
 }
 header.scrolled{box-shadow:0 1px 0 #00000013}
-.logo,.logo:hover{color:#1d1d1f;min-height:44px}
+.logo,.logo:hover{color:var(--brand-ink);min-height:44px}
 .logo .brand-mark{display:block;width:121px;height:auto;color:inherit}
 nav{gap:clamp(24px,3.07vw,56px);font-size:14px;white-space:nowrap}
-nav a{display:flex;align-items:center;min-height:44px;color:#4d4d50;transition:color .2s}
-nav a:hover{color:#111}
+nav a{display:flex;align-items:center;min-height:44px;color:#5a6257;transition:color .2s}
+nav a:hover{color:var(--brand-ink)}
+@media(min-width:851px){
+ header nav{position:relative}
+ header nav::after{content:"";pointer-events:none;position:absolute;bottom:1px;left:0;width:var(--nav-w,0);height:2px;border-radius:2px;background:var(--blue);opacity:0;transform:translateX(var(--nav-x,0));transition:transform .3s var(--glide),width .3s var(--glide),opacity .16s}
+ header nav.pointing::after{opacity:1}
+}
 nav a[aria-current]{color:var(--blue);font-weight:500}
 .menu{display:none}
-footer{background:#f5f5f7;min-height:76px;color:#65656a;line-height:1.6;font-size:14px;border-top:1px solid var(--line);gap:6px 12px;flex-wrap:wrap}
+footer{
+ --ink:var(--brand-ink);--line:var(--brand-rule);--blue:var(--brand-bronze);
+ background:#f4f1e8;min-height:76px;color:#505c54;line-height:1.6;font-size:14px;border-top:1px solid var(--line);gap:6px 12px;flex-wrap:wrap}
 footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(min-width:851px){
  nav a:last-child{min-height:32px;border-radius:24px;background:var(--blue);color:white;padding:5px 16px;font-size:14px}
- nav a:last-child:hover{background:#0076e5}
+ nav a:last-child:hover{background:#7a4f21}
 }
 @media(max-width:850px){
  :root{--bar:54px;--pad:clamp(18px,5.35vw,36px)}
@@ -52,14 +62,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)
  .menu[aria-expanded=true]:after{transform:rotate(-45deg)}
  nav{
   position:absolute;inset:100% 0 auto;display:grid;gap:0;padding:14px calc(var(--pad) + 12px) 32px;
-  background:#fff;max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain;
+  background:#faf8f2;max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain;
   visibility:hidden;pointer-events:none;clip-path:inset(0 0 100%);transition:clip-path .3s var(--glide),visibility 0s .3s
  }
- nav.open{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path .6s var(--glide),visibility 0s}
+ nav.open{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path .52s var(--glide),visibility 0s}
  nav a{font-size:clamp(24px,6.5vw,32px);min-height:52px;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
  header.expanded{background:white}
 }
-article,details{border-top:1px solid var(--line);padding:30px 0}.service,.story{display:grid;grid-template-columns:1fr 2fr .8fr;gap:4vw}.service h2,article h2{margin-top:6px}.service strong{font-size:30px;font-weight:400;display:block}.service div:last-child{text-align:right}.service a,article a{display:inline-block;color:var(--blue);margin-top:12px}.note{font-size:13px}.scenes{border:none;align-items:start;column-gap:5vw}details,details:nth-child(even){border:0;border-top:1px solid var(--line);padding:0 0 28px}summary{list-style:none;position:relative;padding:26px 35px 0 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:3px;bottom:0;font:28px Georgia;color:var(--blue)}details[open] summary:after{content:'−'}summary h2{margin-top:10px}details b{display:block;margin-top:20px}.cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;border-radius:32px;padding:12px 24px;margin-top:24px}.cta:hover{color:white;background:#005fbe}.cta svg{color:white}.story{grid-template-columns: .85fr 1.15fr;gap:7vw}.story article b{display:block;margin-top:12px;font-size:14px;color:var(--blue);font-weight:500}.phone{padding-top:30px;border-top:1px solid var(--line)}.phone a{display:block;font:550 clamp(28px,3vw,46px) var(--sans);margin-top:16px}button,input,textarea,select{font:inherit;background:none;color:inherit;border:0;padding:0}input,textarea,select{display:block;border-bottom:1px solid #bbb5a6;width:100%;padding:9px 0;border-radius:0}textarea{resize:vertical}
+article,details{border-top:1px solid var(--line);padding:30px 0}.service,.story{display:grid;grid-template-columns:1fr 2fr .8fr;gap:4vw}.service h2,article h2{margin-top:6px}.service strong{font-size:30px;font-weight:400;display:block}.service div:last-child{text-align:right}.service a,article a{display:inline-block;color:var(--blue);margin-top:12px}.note{font-size:13px}.scenes{border:none;align-items:start;column-gap:5vw}details,details:nth-child(even){border:0;border-top:1px solid var(--line);padding:0 0 28px}summary{list-style:none;position:relative;padding:26px 35px 0 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:3px;bottom:0;font:28px Georgia;color:var(--blue)}details[open] summary:after{content:'−'}summary h2{margin-top:10px}details b{display:block;margin-top:20px}.cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;border-radius:32px;padding:12px 24px;margin-top:24px}.cta:hover{color:white;background:#7a4f21}.cta svg{color:white}.story{grid-template-columns: .85fr 1.15fr;gap:7vw}.story article b{display:block;margin-top:12px;font-size:14px;color:var(--blue);font-weight:500}.phone{padding-top:30px;border-top:1px solid var(--line)}.phone a{display:block;font:550 clamp(28px,3vw,46px) var(--serif);letter-spacing:.02em;margin-top:16px}button,input,textarea,select{font:inherit;background:none;color:inherit;border:0;padding:0}input,textarea,select{display:block;border-bottom:1px solid #bbb5a6;width:100%;padding:9px 0;border-radius:0}textarea{resize:vertical}
 .related{display:block;margin-top:18px;color:var(--blue)}.actions{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}.archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5vw;align-items:start}.archive article{scroll-margin:24px}.archive article:target{border-top:2px solid var(--gold)}.archive h2{margin:10px 0}.archive details{padding:0;border:none}.archive summary{color:var(--blue);padding-top:14px}.archive summary:after{font-size:22px}.chain{font-size:13px}.actions{justify-content:space-between;margin-top:10px;font-size:14px}.actions a:last-child{color:var(--ink)}
 .lead{margin-bottom:clamp(28px,4.6vh,54px)}
 .lead p{font-size:clamp(16px,1.2vw,19px);max-width:44em}
@@ -109,10 +119,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 @media(prefers-reduced-motion:no-preference){
  @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
  @keyframes reveal{from{opacity:.2}to{opacity:1}}
- .archive details[open] .detail-body{animation:enter var(--panel) var(--glide) 45ms both}
+ .archive details[open] .detail-body{animation:enter .36s var(--glide) 40ms backwards}
  @supports (interpolate-size:allow-keywords){
   .archive details{interpolate-size:allow-keywords}
-  .archive details::details-content{height:0;overflow:hidden;transition:height var(--panel) var(--glide),content-visibility var(--panel) allow-discrete}
+  .archive details::details-content{height:0;overflow:hidden;transition:height .44s var(--glide),content-visibility .44s allow-discrete}
   .archive details[open]::details-content{height:auto}
  }
 }
@@ -235,7 +245,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .inquiry p{max-width:30em}
 .inquiry .cta{padding:14px 26px;align-items:center;gap:32px;line-height:1.45}
 .inquiry .cta:hover svg{transform:translate(3px,-3px)}
-.inquiry .cta:active{background:#005fbe;transition-duration:70ms}
+.inquiry .cta:active{background:#7a4f21;transition-duration:70ms}
 .inquiry .note{font-size:14px;margin-top:18px;color:#64695f}
 #subject{font:600 18px/1.7 var(--serif);color:var(--blue);margin-bottom:16px}
 @media(max-width:850px){
@@ -275,6 +285,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
  header.expanded+.dimmer{opacity:1;pointer-events:auto}
 }
 @media(prefers-reduced-motion:no-preference){
+ @media(max-width:850px){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+ }
  @keyframes rise{from{opacity:.18;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
  @keyframes uncover{from{opacity:.55;transform:scale(.976)}to{opacity:1;transform:none}}
  .intro>*,.lead>*,.partner .headline,.partner .duchi-intro{animation:rise .75s var(--glide) backwards}
@@ -282,21 +295,133 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
  .intro p,.lead p{animation-delay:90ms}
  .intro .intro-actions,.lead .quick{animation-delay:135ms}
  .hero .gallery{animation:uncover .75s var(--glide) 60ms backwards}
+ @view-transition{navigation:auto}
  @media(min-width:851px){
-  @view-transition{navigation:auto}
   header{view-transition-name:masthead}
   ::view-transition-group(root),::view-transition-group(masthead){animation-duration:.3s;animation-timing-function:ease-in-out}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
  }
  @media(max-width:850px){
-  nav.open a{animation:rise .55s var(--glide) calc(var(--order,0) * 35ms) backwards}
+  header.interactive nav a{opacity:0;transform:translateY(-8px);transition:opacity .14s,transform .26s var(--glide)}
+  header.interactive nav.open a{opacity:1;transform:none;transition:opacity .28s,transform .52s var(--glide);transition-delay:calc(var(--order,0) * 38ms)}
  }
 }
 @media(prefers-reduced-motion:reduce){
  *,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* The directory is readable and fully expanded even when scripts are unavailable. */
+.site-footer{display:block;padding-block:42px 0;border:0}
+.site-footer :focus-visible{outline-color:var(--brand-bronze)}
+.sitemap{display:grid;grid-template-columns:1fr 1fr 1fr 1.36fr 1fr;gap:2.3vw}
+.sitemap h3{font:600 14px/1.55 var(--sans);letter-spacing:0;color:var(--ink)}
+.sitemap ul{margin:7px 0 0;list-style:none;padding:0}
+.sitemap a{display:inline-block;font:400 13px/1.55 var(--sans);padding:4px 0;min-height:0;color:inherit}
+.sitemap a:hover,.signature a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--brand-bronze)}
+.sitemap section+section{margin-top:18px}
+.signature{display:flex;justify-content:space-between;align-items:center;gap:0 20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding:7px 0 12px;color:var(--brand-muted);font-size:13px}
+.signature a{color:inherit}
+.sitemap h3 button{display:none}
+@media(max-width:850px){
+ .site-footer{padding-block:22px 0}
+ .sitemap{display:block}
+ .sitemap section,.sitemap section+section{border-bottom:1px solid var(--line);margin:0}
+ .sitemap h3{font-size:15px;font-weight:500;padding:12px 0}
+ .sitemap ul{margin:0;padding:0 12px 14px}
+ .sitemap a{font-size:14px;display:flex;min-height:44px}
+ .sitemap.ready h3{padding:0}
+ .sitemap.ready h3 span{display:none}
+ .sitemap.ready h3 button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:49px}
+ .sitemap.ready h3 button[aria-expanded=true]{color:var(--brand-bronze)}
+ .sitemap.ready h3 button:after{color:var(--brand-bronze);content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:-4px 6px 0;transition:transform .3s var(--glide)}
+ .sitemap.ready h3 button[aria-expanded=true]:after{transform:translateY(4px) rotate(225deg)}
+ .sitemap.ready h3+div{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s var(--glide),visibility 0s .35s}
+ .sitemap.ready .expanded h3+div{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--glide)}
+ .sitemap.ready ul{overflow:hidden;min-height:0;padding-block:0}
+ .sitemap li:last-child{padding-bottom:12px}
+ .signature{font-size:12px;display:block;margin:16px 0 0;border:none}
+}
+
+/* Banshan | limestone, walnut and bronze */
+:root{--brand-ink:#34251f;--brand-muted:#68574b;--brand-rule:#d7cbbc;--brand-bronze:#86572e;--stone:url(limestone.jpg?v=3725c127634c);--slab:url(section-services.jpg?v=5a4bc073b3ec);--cut:"Songti SC","STSong","Noto Serif CJK SC",serif}
+body,body.index{--paper:#f8f4ec;--ink:var(--brand-ink);--muted:#665a50;--line:var(--brand-rule);--blue:var(--brand-bronze);background-color:var(--paper)}
+body:not(.index){background-image:linear-gradient(180deg,#faf6ee45,#faf7f1 88%),var(--stone);background-size:100% 100%,cover;background-repeat:no-repeat;background-color:#faf7f1;background-position:center top}
+body.index .hero{background:linear-gradient(115deg,#fffcf5b5,#fffaf32b),var(--stone) center/cover}
+.index .hero p,.index .directory span,.index .byline{color:#605248}
+body:not(.index) header,body:not(.index) header nav.open{background:#faf7f1f7}
+body:not(.index) main :is(.lead h1,.manhu-intro h1,.duchi-intro h1,.headline h1,.team>h2,.partnership h2,.service h2){font-family:var(--cut);font-weight:650}
+body:not(.index) main :is(.cta,.offer-action a),body:not(.index) header nav a:last-child:not([aria-current]){border-radius:3px}
+body:not(.index) main :is(.cta,.offer-action a){background:#67372b;color:#fff9ee}
+body:not(.index) main :is(.cta,.offer-action a):hover{background:#48261d}
+body:not(.index) main :is(.section-photo,.manhu-grid article,.city-booking),body.about #network .profile{border-radius:5px}
+body.about #network .profile,body.about .manhu-grid article{background:#fffdf8c9;border-color:var(--brand-rule)}
+body.about #network .identity{background:linear-gradient(100deg,#faf6ed66,#faf7f1da),var(--stone) center/cover;margin-inline:calc(-1 * clamp(22px,2.4vw,38px));padding-inline:clamp(22px,2.4vw,38px)}
+body.about #network #manhu .identity{margin:0;background:none;padding-inline:0}
+body.about .city-booking{background:var(--stone) center/cover}
+body .site-footer{background:#efe7da;color:#55463b;border-top:1px solid var(--brand-rule)}
+body.cases main{padding-top:clamp(18px,2.5vw,38px)}
+body.cases main .opening{background:transparent;color:var(--ink);display:block;margin:0;overflow:visible}
+body.cases .opening .lead{display:flex;align-items:center;gap:16px;padding:0;margin:0}
+body.cases .opening h1{white-space:nowrap;flex:none;font-size:clamp(28px,3vw,42px);margin:0}
+body.cases .opening .lead small{display:flex;order:1;color:var(--brand-bronze);font:500 11px/1.5 var(--sans);letter-spacing:.14em}
+body.cases .opening :is(p,picture){display:none}
+body.cases .filters{position:static;padding:12px 0 0;margin:0;max-height:none;overflow:visible}
+body.cases .filter-head{display:none}
+body.cases .subjects{display:flex;flex-direction:row;padding:0;overflow-x:auto;box-shadow:inset 0 -1px var(--line)}
+body.cases .subjects button{font-weight:500;letter-spacing:.04em;font-size:14px;color:#584d43}
+body.cases .subjects button[aria-pressed=true]{color:#804623;font-weight:650}
+body.cases .carousel{margin-top:20px;background:#31241e;touch-action:pan-y pinch-zoom}
+body.cases .subjects button[aria-pressed=true]:after{transform:none}
+body.cases .slide{padding:0;border:0;display:flex;align-items:flex-end;min-height:clamp(430px,64svh,740px);transform:none;transition:opacity .75s ease,visibility .75s}
+body.cases .slide[hidden]{display:none}
+body.cases .slide-photo,body.cases .slide-photo:after{display:block;position:absolute;inset:0}
+body.cases .slide-photo:after{content:"";background:linear-gradient(0deg,#130c09e6,transparent 75%),linear-gradient(65deg,#21150f88,transparent 64%)}
+body.cases .slide-photo img{mask-image:none;-webkit-mask-image:none;filter:saturate(.82) sepia(.12)}
+@keyframes lens{from{transform:scale(1.115) translateX(-1%)}to{transform:scale(1.012)}}
+@media(prefers-reduced-motion:no-preference){
+ .cases .current .slide-photo img{animation:lens 9s cubic-bezier(.22,.45,.45,1) both}
+ .cases .carousel:not(.playing) img,.cases .carousel.paused img{animation-play-state:paused}
+}
+body.cases .slide-copy{z-index:1;padding:clamp(24px,4vw,60px);padding-bottom:94px}
+body.cases .slide-copy h2{font:600 clamp(28px,3vw,48px)/1.3 var(--cut);text-wrap:balance}
+body.cases .slide-copy small{color:#f9dfb8}
+body.cases .slide-q{color:#f7efe4;margin-top:10px;font-size:16px}
+.cases .read-story{display:flex;align-items:center;gap:18px;min-height:44px;align-self:start;color:#ffebc8;margin-top:9px;font-size:15px}
+.cases .read-story:after{content:'⟶';transition:transform .3s}
+.cases .read-story:hover:after{transform:translateX(6px)}
+body.cases .reel{inset:auto 4% 14px;padding-top:8px;border-top:1px solid #fff5}
+body.cases .bar{margin-right:auto}
+.cases .case-panel{width:min(620px,94vw);background:#faf7ef;color:var(--ink);border:0;padding:clamp(22px,4vw,48px);max-height:85svh}
+.cases .case-panel::backdrop{background:#21150fd1}
+.cases .case-panel button{float:right;width:44px;height:44px;font-size:26px}
+.cases .case-panel h2{font:600 26px/1.4 var(--cut);margin:4px 44px 22px 0}
+.cases .case-panel p{margin:14px 0;line-height:1.85}
+.cases .case-panel .actions{display:flex;flex-wrap:wrap;gap:16px;color:var(--blue)}
+.cases .case-panel a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:850px){
+ body.about #network .identity{margin-inline:calc(-1 * clamp(16px,5vw,28px));padding-inline:clamp(16px,5vw,28px)}
+ body.cases .slide{min-height:clamp(420px,62svh,600px)}
+ body.cases .slide-copy{padding:22px 20px 78px}
+ body.cases .slide-q{font-size:14px}
+ body.cases .slide-copy h2{font-size:clamp(22px,6vw,31px)}
+ body.cases .subjects{gap:20px}
+ body.cases .carousel{margin-top:12px}
+ body.cases .reel{gap:8px;bottom:8px}
+ body.cases .slide-photo:after{background:linear-gradient(0deg,#150e0af7,#150e0aa6 43%,transparent 82%)}
+}
+
+@media(max-width:550px){
+ body.cases .opening .lead small{font-size:0;gap:10px}
+ body.cases .opening .lead small:before{width:24px}
+ body.cases .opening .lead small:after{content:"CASE STUDIES";font:500 10px var(--sans);letter-spacing:.14em;white-space:nowrap}
+ body.cases .slide-photo img{object-position:57% center}
+}
+body.cases .slide.current{visibility:visible;transition:opacity .65s var(--glide)}
+body.cases .slide:not(.current){pointer-events:none}
+body.cases .case-panel::backdrop{cursor:pointer}
 </style><style>/* Inner pages. Keep the cover and its carousel independent. */
 body:not(.index){
+ --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,Arial,sans-serif;
  --gutter:clamp(28px,4.2vw,68px);
  --gap:clamp(32px,3.5vw,54px);
  --rule:1px solid var(--line);
@@ -306,20 +431,24 @@ body:not(.index){
 body:not(.index) main{padding-block:clamp(34px,4vw,64px) clamp(56px,6vw,96px)}
 body:not(.index) header{padding-inline:var(--pad)}
 body:not(.index) nav{letter-spacing:0}
+main .lead p,.cases .question,.service .offer-copy b,.stages b,.inquiry p{ text-wrap:balance }
+main .lead p{line-break:strict}
+main .subjects button:after{align-self:center;margin-top:0;font-variant-numeric:tabular-nums}
+main .filter-head output,main .offer-heading small,main .stages small{font-variant-numeric:tabular-nums}
 main p{line-height:1.76;letter-spacing:0;text-wrap:pretty}
-main h1,main h2,main h3{font-family:var(--sans);letter-spacing:-.022em;font-weight:600;text-wrap:balance;line-break:strict}
+main h1,main h2,main h3{font-family:var(--serif);letter-spacing:.012em;font-weight:600;text-wrap:balance;line-break:strict}
 main .lead{margin:0}
 main .lead h1,.partner main h1{font-size:clamp(2.125rem,3.75vw,3.8rem);line-height:1.32;margin:14px 0}
 main .lead p{font-size:clamp(1rem,1.18vw,1.125rem);max-width:35em;text-wrap:pretty;margin:0}
 main small,.lead small,.filter-head{font:500 .875rem/1.6 var(--sans);letter-spacing:.065em}
-.lead small{font-family:"Helvetica Neue",Arial,var(--sans);letter-spacing:.115em}
+.lead small{font-family:"Helvetica Neue",Arial,var(--sans);letter-spacing:.115em;color:var(--brand-bronze)}
 main .lead small:before{width:26px}
 main .opening{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:var(--gutter);margin-bottom:var(--gap)}
-.section-photo{display:block;overflow:hidden;isolation:isolate;position:relative;background:#f5f5f7;border-radius:24px;aspect-ratio:2.45;width:100%;min-width:0}
+.section-photo{display:block;overflow:hidden;isolation:isolate;position:relative;background:#f2eee4;border-radius:0;aspect-ratio:2.45;width:100%;min-width:0}
 .section-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 main .cta{font:500 1rem/1.5 var(--sans);letter-spacing:0}
 main .note{font-size:.875rem;line-height:1.7}
-main .library .archive h2{font:600 clamp(1.23rem,1.62vw,1.56rem)/1.52 var(--sans);letter-spacing:-.015em;text-wrap:pretty;margin:5px 0 0}
+main .library .archive h2{font:600 clamp(1.23rem,1.62vw,1.56rem)/1.52 var(--serif);letter-spacing:.012em;text-wrap:pretty;margin:5px 0 0}
 .library .archive small{font-size:.875rem;letter-spacing:.055em}
 .library .archive .detail-body{max-width:45em}
 .library .archive .detail-body p{margin-top:0;margin-bottom:14px}
@@ -354,7 +483,7 @@ main .lead>small,.about .team>small,.about .partnership>div>small{display:none}
 main .lead h1{margin:0 0 16px;font-weight:650}
 main .lead p{color:var(--muted);font-weight:450}
 main .cta{border-radius:32px;background:var(--blue);color:white;transition:background .2s,transform .3s var(--glide)}
-main .cta:hover{background:#0077ed}
+main .cta:hover{background:#7a4f21}
 main .cta:active,.offer-action a:active{transform:scale(.973);transition-duration:75ms}
 main .cta svg,.city-booking .cta span{display:none}
 main .library .archive{border-top:var(--rule)}
@@ -369,18 +498,37 @@ main .library .archive summary:after{color:#66666a}
 main .library summary:hover h2{color:var(--blue)}
 .about .team h2,.about .partnership h2{font-size:clamp(1.75rem,2.7vw,2.65rem);font-weight:650}
 .about .team h3,.about .partnership h3{font-weight:600;letter-spacing:-.012em}
-.about .city-booking{background:#f5f5f7;border-radius:24px;border:0}
-.about .jump a:not(.cta),#network .profile .jump a,#network #partner-article .jump>*,.partner .source a{color:var(--blue)}
+.about .city-booking{background:#f3efe5;border-radius:0;border:1px solid var(--line)}
+.about .jump a:not(.cta),.partner .source a{color:var(--blue)}
 .about .jump a.cta{color:white}
 .about .city-phone a{font:600 clamp(1.25rem,2vw,1.7rem) var(--sans)}
 @media(max-width:850px){
  main .lead h1{margin-bottom:10px;letter-spacing:-.02em}
- .section-photo{border-radius:18px}
+ .section-photo{border-radius:0}
  .library .filter-head{padding-top:10px}
 }
 @media(prefers-reduced-motion:no-preference){
  .roadmap .section-photo,.company-intro .section-photo,.opening .section-photo{animation:uncover .75s var(--glide) 55ms backwards}
  .stages article:focus-within{scroll-margin-top:24px}
+}
+
+.service-menu{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--brand-rule)}
+.service-menu a{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;min-height:78px;font:600 clamp(19px,1.7vw,26px)/1.4 var(--cut);color:#655749}
+.service-menu a small{font:400 14px Georgia,serif;color:var(--brand-bronze)}
+.service-menu a:after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--brand-bronze);transform:scaleX(0);transition:transform .3s var(--glide)}
+.service-menu a[aria-current],.service-menu a:hover{background:#ad824714;color:#75441d}
+.service-menu a[aria-current]:after{transform:scaleX(1)}
+.service-group{scroll-margin-top:96px}
+.service-group .service{scroll-margin-top:14px}
+.service-group .group-intro{margin:26px 0;color:#534638;max-width:52em;text-wrap:pretty}
+.service-group .course-options{grid-template-columns:1fr 1fr}
+.support-end{display:flex;align-items:baseline;gap:0 24px;justify-content:space-between;flex-wrap:wrap}
+#support .offer-copy{margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){.service-group:not([hidden]){animation:rise .45s var(--glide)}}
+@media(max-width:700px){
+ .service-menu a{flex-direction:column;gap:6px;min-height:76px;font-size:clamp(13px,3.75vw,18px);white-space:nowrap;letter-spacing:-.035em}
+ .service-menu a small{font-size:12px}
+ .service-group .group-intro{margin:18px 0;font-size:15px}
 }
 
 .services .section-photo{aspect-ratio:2.4}
@@ -390,14 +538,14 @@ main .library summary:hover h2{color:var(--blue)}
 .offers .service:last-child{padding-right:0}
 .offers .service+.service{border-left:var(--rule)}
 .service .offer-heading h2{margin:8px 0;font-size:clamp(1.34rem,1.9vw,1.8rem);line-height:1.4}
-.service .offer-heading strong{font:600 clamp(1.75rem,2.5vw,2.55rem)/1.3 var(--sans);letter-spacing:-.025em;color:var(--ink);font-variant-numeric:lining-nums}
+.service .offer-heading strong{font:600 clamp(1.75rem,2.5vw,2.55rem)/1.3 var(--sans);letter-spacing:-.025em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .service .offer-copy{margin:22px 0;flex:1}
-.offer-copy b{font-weight:600;line-height:1.7}
+.offer-copy b{display:block;font-weight:600;line-height:1.7}
 .offer-copy p{font-size:1rem;line-height:1.8}
 .offer-copy .deliver{font-size:.94rem}
 .offers .service .offer-action{text-align:left;border-top:var(--rule);margin:0}
 .offer-action a{display:inline-flex;align-items:center;margin:18px 0 0;min-height:42px;font-size:.97rem;font-weight:500;background:var(--blue);color:white;border-radius:26px;padding:6px 21px}
-.offer-action a:hover{background:#0077ed}
+.offer-action a:hover{background:#7a4f21}
 .services .note{margin-top:18px}
 @media(min-width:851px) and (max-width:1050px){
  .offers .service{padding-inline:16px}
@@ -415,6 +563,116 @@ main .library summary:hover h2{color:var(--blue)}
  .offers .service .offer-action{border:0}
  .offer-copy p{margin-top:6px}
  .offer-action a{margin-top:12px}
+}
+
+.services .section-photo{aspect-ratio:4.6}
+.services .service-menu a[aria-current]{background:#663929;color:#fffaf0}
+.services .service-menu a[aria-current] small{color:#efd4ac}
+#implementation .offers{border-top:0;padding-top:6px}
+#implementation .service{border:0}
+#implementation .milestone{display:flex;align-items:center;gap:10px;position:relative;color:#855229;font:500 15px var(--sans);margin-bottom:20px}
+.milestone:before{content:"";width:10px;height:10px;transform:rotate(45deg);background:#955c2b}
+#implementation .service:not(:last-child) .milestone:after{content:"";flex:1;height:10px;background:#ad8559;clip-path:polygon(0 45%,95% 45%,95% 0,100% 50%,95% 100%,95% 55%,0 55%)}
+.lanes{background:#fffdf7cc;border:1px solid var(--line)}
+.lanes h2{font:600 clamp(21px,2vw,30px)/1.4 var(--cut);padding:22px 24px;margin:0}
+.lane,.lane-head{display:grid;grid-template-columns:1fr repeat(4,1.38fr)}
+.lane-head{background:#54372a;color:#fff7eb}
+.lane-head span,.lane h3,.lane p{padding:18px clamp(12px,1.5vw,24px);font:400 15px/1.7 var(--sans);margin:0}
+.lane-head span{position:relative;font-weight:500}
+.lane-head span:not(:first-child,:last-child):after{content:"→";position:absolute;right:6%;color:#dec29d}
+.lane+.lane{border-top:1px solid var(--line)}
+.lane h3{display:flex;align-items:center;font-weight:600;color:#704424;background:#eee3d675}
+.lane p{border-left:1px solid var(--line);color:#534338}
+.lane b{display:none}
+#courses .offers{border:0;gap:24px;padding:0}
+#courses .service{background:#fffdf8;border:1px solid var(--line);padding:clamp(22px,2.6vw,40px);border-top:3px solid #ae8353}
+#courses .service:last-child{background:linear-gradient(#fffaf0c9,#fffbf2ed),var(--stone) center/cover;border-top-color:#623d2b}
+#courses small{color:var(--brand-bronze)}
+@media(max-width:850px){
+ .services .opening .section-photo{display:none}
+ .services main .opening{margin-bottom:20px}
+ .services .service-menu a{min-height:68px}
+ #implementation .service{padding:0 0 32px 24px;position:relative}
+ #implementation .service:not(:last-child):before{content:"";position:absolute;top:10px;bottom:-10px;left:5px;width:1px;background:#c8aa85}
+ #implementation .milestone{margin:0 0 6px -24px;gap:14px}
+ #implementation .service:not(:last-child) .milestone:after,.lane-head{display:none}
+ .lane{display:block}
+ .lane h3{background:#583b2d;color:#fff9ef;padding:12px 18px}
+ .lane p{display:grid;grid-template-columns:4.5em 1fr;gap:14px;padding:12px 0;margin:0 16px;border:none;font-size:14px}
+ .lane p+p{border-top:1px solid var(--line)}
+ .lane b{display:block;color:#87542b;font-weight:500}
+ .lanes h2{padding:18px}
+ #courses .service+.service{margin-top:18px}
+}
+#courses .course-options{grid-template-columns:1fr}
+.study,.club-year{display:grid;margin:28px 0;grid-template-columns:39% 1fr;background:#fffaf2ee;border:var(--rule)}
+.study-cover{isolation:isolate;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:#39271e;color:white;min-height:420px;font-size:14px}
+.study-cover img,.study-cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.study-cover:after{content:'';background:linear-gradient(#30201445,#241911bf 65%,#20150ff5)}
+.study-cover,.syllabus,.club-year{padding:clamp(22px,3vw,48px)}
+#courses .study-cover h2{font:600 clamp(32px,3vw,52px)/1.25 var(--cut);color:white;margin:24px 0 14px}
+#courses .study-cover p{color:#fff8ec;font-size:15px;line-height:1.95;margin:0}
+.tuition,.topics,.study-controls,.steps{display:flex;align-items:center;justify-content:space-between}
+.tuition{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff69;font:26px Georgia;flex-wrap:wrap;gap:8px}
+#courses .tuition a,.club-year a{font:15px system-ui;color:inherit;white-space:nowrap}
+.syllabus{display:flex;flex-direction:column;min-width:0}
+.study-label,.study-controls,.club-year a{color:#845030;font-size:13px;letter-spacing:.06em}
+#courses button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0;min-height:44px}
+.topics{margin:14px 0 26px;border-bottom:var(--rule);font-size:15px;gap:4px}
+#courses button[aria-pressed=true]{color:#843d1e;box-shadow:inset 0 -2px #925430}
+#courses button:hover{color:#a35928}
+#courses .lesson h3,.club-year h3{font:600 clamp(21px,1.85vw,32px)/1.5 var(--cut);margin:6px 0 12px}
+#courses .lesson p,#courses .club-year p{font:15px/1.9 system-ui;color:#5c5047;margin:0}
+.lessons{display:grid;flex:1}
+.lesson{grid-area:1/1}
+.lesson[hidden]{display:block!important;visibility:hidden}
+.steps{margin:26px 0;color:#804c2a;font-size:14px}
+.steps span{display:flex;align-items:center;white-space:nowrap}
+.steps span:not(:last-child){flex:1}
+.steps span:not(:last-child):after{content:'⟶';flex:1;text-align:center;color:#ac804e}
+.study-controls{justify-content:flex-end;gap:12px;margin-top:14px;font-variant-numeric:tabular-nums}
+#courses .study-controls button{width:44px;font-size:24px}
+.club-year{grid-template-columns:auto 1fr auto;gap:4vw;align-items:center;background:linear-gradient(#fffaefc9,#fff9edde),var(--slab) center/cover}
+@media(max-width:880px){.study,.club-year{grid-template-columns:100%}.study-cover{min-height:330px}.topics,.steps{font-size:clamp(11px,3.4vw,15px)}.syllabus{padding:22px 4%}.study-cover img{object-position:50% 41%}}
+@media(prefers-reduced-motion:no-preference){
+.study-cover img{animation:ridge 1.9s ease-out both}
+.lesson:not([hidden])>* ,.lesson:not([hidden]) span{animation:ink-in .75s cubic-bezier(.18,.72,.22,1) both}
+.lesson:not([hidden]) p,.lesson:not([hidden]) span:nth-child(2){animation-delay:55ms}
+.lesson:not([hidden]) .steps,.lesson:not([hidden]) span:last-child{animation-delay:110ms}
+@keyframes ink-in{from{opacity:0;transform:translateY(9px)}}
+@keyframes ridge{from{transform:scale(1.06)}}
+}
+/* FDE on-site diagnostic agenda */
+#fde-plan{margin:46px 0 12px;scroll-margin-top:96px;color:var(--brand-ink);border:var(--rule);background:#fffcf6e8}
+.field-intro,.field-end{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 3%}
+.field-intro{background:linear-gradient(100deg,#fffaf0ed,#fffaf088),var(--slab) center/cover}
+#fde-plan small{font:500 13px/1.5 system-ui;letter-spacing:.08em;color:#844923}
+#fde-plan h2{font:600 clamp(24px,2.65vw,44px)/1.4 var(--cut);margin:10px 0 0}
+#fde-plan p{font:400 15px/1.8 system-ui;margin:0}
+.field-intro p{max-width:26em}
+.field-map{display:grid;grid-template-columns:repeat(3,1fr)}
+.field-stage{padding:0 9% 10px}
+.field-stage+.field-stage{border-left:var(--rule)}
+#fde-plan h3,#fde-plan h4{display:flex;align-items:center;gap:16px;margin:0}
+#fde-plan h3{font:600 clamp(21px,1.85vw,32px)/1.5 var(--cut);padding:23px 0;border-bottom:1px solid #b2906d}
+#fde-plan h3 small{font:italic 30px Georgia;color:#aa794e}
+.field-day{padding:22px 0;font:400 14px/1.85 system-ui;color:#695445}
+.field-day+.field-day{border-top:var(--rule)}
+#fde-plan h4{font:600 17px/1.6 system-ui;color:#35261d}
+#fde-plan .field-day p{margin:8px 0 12px;color:#43372e;min-height:3.6em}
+.field-day div{padding-left:3em;text-indent:-3em}
+#fde-plan .field-end{color:#fff6e9;background:#48291f;color:#fff6e9;padding-block:21px}
+#fde-plan .field-end p{color:inherit}#fde-plan .field-end a{white-space:nowrap;color:inherit;border-bottom:1px solid #c69b70;padding:9px 0}
+#fde-plan .field-end a:hover{color:#efc78e}
+@media(max-width:1000px){
+.field-map,.field-intro,.field-end{display:block}
+.field-stage,.field-intro,.field-end{padding:18px 6%}
+.field-stage+.field-stage{border:0;border-top:var(--rule)}
+#fde-plan h3{padding:4px 0 14px}
+#fde-plan h4{gap:10px;font-size:16px}
+#fde-plan .field-day p{min-height:0}
+.field-intro p,.field-end a{display:inline-block;margin-top:12px!important}
+.field-day{padding:16px 0}
 }
 </style></head>
 <body class="services"><header><a class="logo" href="index.html" aria-label="半山会首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 144" width="550" height="144" role="img" aria-label="半山会 · BANSHAN CLUB" class="brand-mark">
@@ -463,6 +721,28 @@ main .library summary:hover h2{color:var(--blue)}
     menu.textContent = open ? '关闭菜单' : '菜单'
   }
   nav.querySelectorAll('a').forEach((link,i)=>link.style.setProperty('--order',i))
+  // A single marker can change direction without restarting at the active link.
+  const links=Array.from(nav.querySelectorAll('a'))
+  const current=nav.querySelector('[aria-current]')
+  function point(link){
+    const show=desktop.matches && link && (document.body.classList.contains('index') || link!==links[links.length-1])
+    if(show){
+      nav.style.setProperty('--nav-x',link.offsetLeft+'px')
+      nav.style.setProperty('--nav-w',link.offsetWidth+'px')
+    }
+    nav.classList.toggle('pointing',Boolean(show))
+  }
+  function reset(){point(current)}
+  links.forEach(link=>{
+    link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')point(link)})
+    link.addEventListener('focus',()=>point(link))
+  })
+  nav.addEventListener('pointerleave',reset)
+  nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))reset()})
+  window.addEventListener('pageshow',reset)
+  window.addEventListener('resize',reset)
+  if(window.ResizeObserver)new ResizeObserver(reset).observe(nav)
+  reset()
   menu.addEventListener('click',()=>toggle(!nav.classList.contains('open')))
   dimmer.addEventListener('click',()=>toggle(false))
   nav.addEventListener('click',e=>{
@@ -522,14 +802,14 @@ main .library summary:hover h2{color:var(--blue)}
         observer.unobserve(target)
         if (reduced.matches || boundingClientRect.top<64 || target.matches(':target') || target.contains(document.activeElement)) continue
         const animation=target.animate(
-          [{opacity:.1,transform:'translateY(22px)'},{opacity:1,transform:'none'}],
+          [{opacity:.26,transform:'translateY(15px)'},{opacity:1,transform:'none'}],
           {easing,duration:750,delay:Math.min(order++,4)*45,fill:'backwards'})
         active.add(animation)
         animation.onfinish=animation.oncancel=()=>active.delete(animation)
       }
     },{rootMargin:'0px 0px 24px 0px'})
-    for (const el of document.querySelectorAll('.explore>h2,.directory a,.service,.stages article,.roles>div,.team>h2,.profile,.partnership,.inquiry,.connect,.partner .services>div,.partner .faq')) {
-      if (el.getBoundingClientRect().top>=innerHeight*.88) observer.observe(el)
+    for (const el of document.querySelectorAll('.service,.stages article,.roles>div,.team>h2,.profile,.partnership,.inquiry,.connect,.partner .services>div,.partner .faq')) {
+      if (el.getBoundingClientRect().top>=innerHeight) observer.observe(el)
     }
     if (reduced.addEventListener) reduced.addEventListener('change',()=>{
       update()
@@ -541,14 +821,165 @@ main .library summary:hover h2{color:var(--blue)}
   else init()
 })()
 
+;(() => {
+  function setupDirectory() {
+    const directory = document.querySelector('.sitemap')
+    if (!directory) return
+    directory.querySelectorAll('section').forEach((section,i)=>{
+      const title=section.querySelector('h3')
+      const panel=title.nextElementSibling
+      const label=document.createElement('span')
+      const button=document.createElement('button')
+      panel.id='footer-links-'+i
+      button.type='button'
+      button.setAttribute('aria-controls',panel.id)
+      button.setAttribute('aria-expanded','false')
+      label.textContent=button.textContent=title.textContent
+      title.textContent=''
+      title.append(label,button)
+      button.onclick=()=>{
+        const open=section.classList.toggle('expanded')
+        button.setAttribute('aria-expanded',String(open))
+      }
+    })
+    directory.classList.add('ready')
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupDirectory,{once:true})
+  else setupDirectory()
+})()
+
+// A stale CDN edge may receive the manifest before the HTML. Check both.
+;(() => {
+  const current=document.querySelector('meta[name="site-version"]')?.content
+  if (!current || !/^https?:$/.test(location.protocol) || !window.fetch) return
+  const local=location.hostname==='127.0.0.1' || location.hostname==='localhost'
+  let checking=false
+  async function check(){
+    if(checking || document.hidden || !navigator.onLine || document.querySelector('dialog[open],input:focus,textarea:focus,[contenteditable]:focus'))return
+    checking=true
+    const controller=window.AbortController && new AbortController()
+    const timer=setTimeout(()=>controller && controller.abort(),10000)
+    const opts={cache:'no-store',signal:controller ? controller.signal : undefined}
+    try{
+      const response=await fetch('version.json?t='+Math.floor(Date.now()/(local?1000:30000)),opts)
+      if(!response.ok)return
+      const {version}=await response.json()
+      if(version===current || !/^[a-f0-9]{16}$/.test(version))return
+      const url=new URL(location.href)
+      url.searchParams.set('_v',version)
+      const page=await fetch(url,opts)
+      if(!page.ok || !(await page.text()).includes('<meta name="site-version" content="'+version+'">'))return
+      if(document.hidden || document.querySelector('dialog[open],input:focus,textarea:focus,[contenteditable]:focus'))return
+      const key='site-refresh:'+location.pathname
+      if(Date.now()-Number(sessionStorage.getItem(key))<(local?1000:60000))return
+      sessionStorage.setItem(key,String(Date.now()))
+      if(!location.hash)sessionStorage.setItem(key+':scroll',JSON.stringify([url.href,scrollY]))
+      location.replace(url)
+    }catch(e){ /* Keep the current page usable offline. */ }
+    finally{ clearTimeout(timer);checking=false }
+  }
+  const url=new URL(location.href)
+  if(url.searchParams.get('_v')===current){
+    try{
+      const key='site-refresh:'+location.pathname+':scroll'
+      const [href,y]=JSON.parse(sessionStorage.getItem(key)||'[]')
+      sessionStorage.removeItem(key)
+      if(href===url.href)window.addEventListener('load',()=>scrollTo(0,y),{once:true})
+    }catch(e){}
+    url.searchParams.delete('_v')
+    history.replaceState(history.state,'',url)
+  }
+  setInterval(check,local?1200:30000)
+  document.addEventListener('visibilitychange',check)
+  window.addEventListener('online',check)
+  window.addEventListener('pageshow',event=>{if(event.persisted)check()})
+})()
+
 </script>
-<main><div class="opening"><div class="lead"><h1>企业 AI 落地服务</h1><p>从诊断、单场景试点到全公司推广，按当前需求选择服务。</p></div><picture class="section-photo"><source media="(max-width: 640px)" srcset="section-services-sm.jpg?v=ed3b9a655534"><img src="section-services.jpg?v=907b0e4c241d" alt="" decoding="async" onerror="this.hidden=true"></picture></div><div class="offers"><article class="service">
-<div class="offer-heading"><small>6 天</small><h2>AI 落地诊断</h2><strong>¥19,800</strong></div>
-<div class="offer-copy"><b>想用 AI，却不知道先做哪件事？</b><p>访谈业务负责人，按业务价值和实施难度排列场景，估算投入和回报周期。</p><p class="deliver"><b>交付物</b>　场景优先级清单、投入回报测算表、实施路线图</p></div>
-<div class="offer-action"><a aria-label="咨询此方案 · AI 落地诊断" href="contact.html?service=1">咨询此方案</a></div></article><article class="service">
-<div class="offer-heading"><small>4–6 周</small><h2>单场景 AI 落地</h2><strong>¥98,000</strong></div>
-<div class="offer-copy"><b>已经选好一个问题，需要接入日常工作？</b><p>选取一条真实流程，接入现有系统，和一线团队试用，对比改造前后的业务指标。</p><p class="deliver"><b>交付物</b>　可运行的工作流程、操作说明、试点效果记录</p></div>
-<div class="offer-action"><a aria-label="咨询此方案 · 单场景 AI 落地" href="contact.html?service=2">咨询此方案</a></div></article><article class="service">
-<div class="offer-heading"><small>3 个月</small><h2>全公司 AI 落地</h2><strong>¥198,000</strong></div>
-<div class="offer-copy"><b>试点有效，准备让更多部门用起来？</b><p>驻场辅导各部门分批上线，统一经营指标，培养能独立维护流程的内部团队。</p><p class="deliver"><b>交付物</b>　多场景应用、经营数据看板、内部培训与交接资料</p></div>
-<div class="offer-action"><a aria-label="咨询此方案 · 全公司 AI 落地" href="contact.html?service=3">咨询此方案</a></div></article></div><p class="note">具体实施范围和验收方式以双方确认的项目方案为准。</p></main><footer><span>杭州向量共生科技有限公司</span><a href="tel:18814772880">188 1477 2880</a></footer></body></html>
+<main><div class="opening"><div class="lead"><h1>服务方案</h1><p>从入企诊断到上线维护，也为企业老板提供实战课程。</p></div><picture class="section-photo"><source media="(max-width: 640px)" srcset="section-services-sm.jpg?v=7c747d85e461"><img src="section-services.jpg?v=5a4bc073b3ec" alt="" decoding="async" onerror="this.hidden=true"></picture></div>
+<div class="service-menu" role="navigation" aria-label="服务类型">
+<a href="#implementation"><small>01</small>FDE 入企</a>
+<a href="#support"><small>02</small>企业 AI 落地</a>
+<a href="#courses"><small>03</small>老板线上线下课</a>
+</div>
+<section class="service-group" id="implementation" aria-label="FDE 入企">
+<p class="group-intro">前线部署工程师（FDE）走进企业，和业务团队一起选试点、验证效果，再决定是否推广。</p>
+<div class="offers"><article class="service" id="diagnosis">
+<div class="offer-heading"><small class="milestone">选定场景　·　6 天</small><h2>AI 落地诊断</h2><strong>¥19,800</strong></div>
+<div class="offer-copy"><b>想用 AI，先从哪里开始？</b><p>访谈业务负责人，按业务价值和实施难度排列场景，估算投入和回报周期。</p><p class="deliver"><b>交付物</b>　场景优先级清单、投入回报测算表、实施路线图</p></div>
+<div class="offer-action"><a aria-label="咨询此方案 · AI 落地诊断" href="contact.html?service=1">咨询此方案</a></div></article><article class="service" id="pilot">
+<div class="offer-heading"><small class="milestone">验证效果　·　4–6 周</small><h2>单场景 AI 落地</h2><strong>¥98,000</strong></div>
+<div class="offer-copy"><b>怎样把 AI 接入日常工作？</b><p>选取一条真实流程，接入现有系统，和一线团队试用，对比改造前后的业务指标。</p><p class="deliver"><b>交付物</b>　可运行的工作流程、操作说明、试点效果记录</p></div>
+<div class="offer-action"><a aria-label="咨询此方案 · 单场景 AI 落地" href="contact.html?service=2">咨询此方案</a></div></article><article class="service" id="rollout">
+<div class="offer-heading"><small class="milestone">分批推广　·　3 个月</small><h2>全公司 AI 落地</h2><strong>¥198,000</strong></div>
+<div class="offer-copy"><b>试点有效，如何跨部门推广？</b><p>驻场辅导各部门分批上线，统一经营指标，培养能独立维护流程的内部团队。</p><p class="deliver"><b>交付物</b>　多场景应用、经营数据看板、内部培训与交接资料</p></div>
+<div class="offer-action"><a aria-label="咨询此方案 · 全公司 AI 落地" href="contact.html?service=3">咨询此方案</a></div></article></div><p class="note">具体实施范围和验收方式以双方确认的项目方案为准。</p><section id="fde-plan" aria-labelledby="fde-title">
+<div class="field-intro"><div><small>半山会　 /　 FDE 入企诊断</small><h2 id="fde-title">标杆入企业流程</h2></div><p>进场前，请指定一位对接人，准备一笔正常业务和一笔异常业务的脱敏记录。</p></div><div class="field-map"><div class="field-stage"><h3><small>01</small>时间花在哪？</h3><div class="field-day"><h4><small>第 1 天</small>划定诊断范围</h4><p>从接单走到交付，选定最想改善的指标。</p><div>参与　企业负责人、业务主管</div><div>交付　目标清单与业务流程草图</div></div><div class="field-day"><h4><small>第 2 天</small>追踪数据去向</h4><p>核对单据，找到重复录入和等待确认的环节。</p><div>参与　经办人、上下游负责人</div><div>交付　数据来源清单与岗位交接表</div></div></div><div class="field-stage"><h3><small>02</small>哪些交给 AI？</h3><div class="field-day"><h4><small>第 3 天</small>统一业务口径</h4><p>对照两套系统的记录，确认数据冲突时以谁为准。</p><div>参与　部门主管、系统管理员</div><div>交付　字段对照表与待确认规则</div></div><div class="field-day"><h4><small>第 4 天</small>划清审批边界</h4><p>跟岗看一笔异常业务，区分自动执行与人工复核。</p><div>参与　业务骨干、审批人</div><div>交付　决策规则表、权限矩阵与跟岗记录</div></div></div><div class="field-stage"><h3><small>03</small>投入值得吗？</h3><div class="field-day"><h4><small>第 5 天</small>测算投入回报</h4><p>用业务量、单次耗时和改造成本，估算回报周期。</p><div>参与　财务、业务与技术人员</div><div>交付　现状流程图、操作规范与测算表</div></div><div class="field-day"><h4><small>第 6 天</small>会签试点方案</h4><p>按价值和难度排序，确定试点范围、负责人和验收指标。</p><div>参与　企业决策人、部门负责人</div><div>交付　诊断报告、需求确认书与实施路线图</div></div></div></div><div class="field-end"><p>第六天，您可以据此决定是否启动试点。系统开发与上线另行安排。</p><a href="contact.html?service=1">预约驻场诊断　→</a></div></section></section>
+<section class="service-group" id="support" aria-label="企业 AI 落地">
+<p class="group-intro">半山会根据驻场方案安排技术工程师，协调合作公司完成系统对接、上线验收与售后维护。</p>
+<div class="lanes" role="region" aria-label="企业 AI 落地分工示例">
+<h2>以订单自动录入为例</h2>
+<div class="lane-head" aria-hidden="true"><span>参与方</span><span>需求确认</span><span>开发联调</span><span>上线验收</span><span>售后维护</span></div>
+<div class="lane"><h3>企业业务团队</h3><p><b>需求确认</b>提供订单样本，说明录入规则</p><p><b>开发联调</b>核对识别结果，标出例外情况</p><p><b>上线验收</b>对比每单耗时和录入错误率</p><p><b>售后维护</b>反馈异常订单，确认修复效果</p></div>
+<div class="lane"><h3>驻场工程师</h3><p><b>需求确认</b>梳理字段、权限和审批流程</p><p><b>开发联调</b>配置 AI 识别，把疑难订单转给人工</p><p><b>上线验收</b>带团队试用，记录问题并交接操作说明</p><p><b>售后维护</b>复现故障，协调修复并回访</p></div>
+<div class="lane"><h3>合作公司</h3><p><b>需求确认</b>评估现有系统的接口条件</p><p><b>开发联调</b>按需开发接口，打通订单系统</p><p><b>上线验收</b>配合测试数据回写和异常处理</p><p><b>售后维护</b>排查接口异常，配合版本适配</p></div>
+</div><div class="support-end"><p class="note">驻场地点、人员安排、服务周期、响应时间和费用，根据企业需求在驻场方案中确认。</p><div class="offer-action"><a href="contact.html?service=5">咨询企业 AI 落地</a></div></div>
+</section>
+<section class="service-group" id="courses" aria-label="老板线上线下课">
+<div class="study">
+<div class="study-cover"><img src="dawn.jpg?v=1e0c857c91a9" alt=""><div>线上课　 /　 蒋少冰 · 比巴卜</div><h2>AI + 企业落地<br>方案 2.0</h2><p>20 节图文与录播课 · 每周私域直播<br>20+ 企业需求与方案样例 · 社群答疑</p><div class="tuition">¥1,699 <a href="contact.html?service=6">咨询老板线上课　→</a></div></div>
+<div class="syllabus"><div class="study-label">课程导览　 /　 业务示例</div>
+<div class="topics" aria-label="选择课程主题"><button type="button" aria-controls="lesson-0" aria-pressed="true">工作流</button><button type="button" aria-controls="lesson-1" aria-pressed="false">知识库</button><button type="button" aria-controls="lesson-2" aria-pressed="false">案例拆解</button><button type="button" aria-controls="lesson-3" aria-pressed="false">组织协作</button><button type="button" aria-controls="lesson-4" aria-pressed="false">方案设计</button></div><div class="lessons" aria-live="polite"><div id="lesson-0" class="lesson"><h3>一笔订单，哪一步最费人？</h3><p>把接单、录入和核对逐步拆开。找出反复抄写的字段，给金额异常的订单留一道人工复核。</p><div class="steps"><span>接收订单</span><span>提取字段</span><span>人工复核</span></div></div><div id="lesson-1" class="lesson" hidden><h3>客户问交期，答案从哪来？</h3><p>用企业知识库（RAG）连接产品资料和交付规则。让销售能核对答案的出处，资料不足时转给负责人。</p><div class="steps"><span>整理资料</span><span>检索条款</span><span>核对来源</span></div></div><div id="lesson-2" class="lesson" hidden><h3>同行的做法，能用在我公司吗？</h3><p>对照企业需求和方案样例，逐项看数据、人员和系统条件。拿库存补货举例，先确认销量和在途库存能否及时拿到。</p><div class="steps"><span>还原需求</span><span>对照条件</span><span>判断适用性</span></div></div><div id="lesson-3" class="lesson" hidden><h3>AI 接手以后，谁对结果负责？</h3><p>用财务对账划分职责。系统先匹配流水，经办人处理差异，负责人确认异常款项。</p><div class="steps"><span>自动匹配</span><span>经办核查</span><span>负责人确认</span></div></div><div id="lesson-4" class="lesson" hidden><h3>试点做完，怎么判断值不值得推？</h3><p>选一条流程，记录原来的耗时和返工次数。把节省的工时与开发、维护成本放在一起比较。</p><div class="steps"><span>记录现状</span><span>小范围试用</span><span>核算回报</span></div></div></div><div class="study-controls"><button type="button" aria-label="上一主题">←</button><output>01 / 05</output><button type="button" aria-label="下一主题">→</button></div></div></div>
+<div class="club-year"><div><small>2027 年度会员　 /　 另行咨询</small><h3>半山会 · 闭门局</h3></div><p>全年 12 场商业方法论分享，每场 1 小时。每月拆解真实企业案例，全年至少 12 个。另有 4 次直播实操带教、AI 应用资料库和线下沙龙。</p><a href="contact.html?service=6&amp;club=1">咨询年度会员　→</a></div>
+<script>
+;(()=>{
+ const root=document.querySelector('.syllabus')
+ const topics=[...root.querySelectorAll('.topics button')]
+ const panels=root.querySelectorAll('.lesson')
+ let current=0
+ function select(n){
+   current=(n+topics.length)%topics.length
+   topics.forEach((btn,i)=>{
+     btn.setAttribute('aria-pressed',String(i===current))
+     panels[i].hidden=i!==current
+   })
+   root.querySelector('output').value='0'+(current+1)+' / 05'
+ }
+ topics.forEach((btn,i)=>btn.onclick=()=>select(i))
+ root.querySelectorAll('.study-controls button').forEach((btn,i)=>btn.onclick=()=>select(current+(i?1:-1)))
+})()
+</script>
+<div class="offers course-options"><article class="service"><div class="offer-heading"><small>线下课　/　现场实操</small><h2>带着业务问题做试点方案</h2></div>
+<div class="offer-copy"><b>回到公司，第一步交给谁做？</b><p>选企业里一条真实流程，现场梳理人员分工、数据来源和操作步骤。明确哪些环节交给 AI，哪些必须人工确认，再定试点负责人和验收指标。</p></div>
+<div class="offer-action"><a href="contact.html?service=7">咨询老板线下课</a></div></article>
+</div><p class="note">线下课的时间、地点及费用请在报名之前咨询确认。</p>
+</section>
+<script>
+;(()=>{
+ const menu=document.querySelector('.service-menu')
+ const links=[...menu.querySelectorAll('a')]
+ const sections=links.map(link=>document.getElementById(link.hash.slice(1)))
+ function sync(){
+   const target=document.getElementById(location.hash.slice(1))
+   const active=target?.closest('.service-group')||sections[0]
+   sections.forEach((section,i)=>{
+     section.hidden=section!==active
+     if(section===active)links[i].setAttribute('aria-current','location')
+     else links[i].removeAttribute('aria-current')
+   })
+   if(target&&active.contains(target)&&target!==active)target.scrollIntoView({block:'start'})
+ }
+ links.forEach(link=>link.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+   sync()
+ }))
+ window.addEventListener('hashchange',()=>{
+   sync()
+   if(links.some(a=>a.hash===location.hash))menu.scrollIntoView({block:'start'})
+ })
+ window.addEventListener('pageshow',sync)
+ sync()
+})()
+</script></main><footer class="site-footer" id="site-footer"><div class="sitemap" role="navigation" aria-label="页脚导航"><div><section><h3>企业服务</h3><div><ul><li><a href="services.html#implementation">FDE 入企</a></li><li><a href="services.html#diagnosis">AI 落地诊断</a></li><li><a href="services.html#pilot">单场景 AI 落地</a></li><li><a href="services.html#rollout">全公司 AI 落地</a></li><li><a href="services.html#support">企业 AI 落地</a></li><li><a href="services.html#courses">老板线上线下课</a></li><li><a href="process.html">落地路径</a></li></ul></div></section></div><div><section><h3>需求场景</h3><div><ul><li><a href="scenarios.html">全部需求场景</a></li><li><a href="scenarios.html?category=%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86%E8%BF%90%E8%90%A5#library">跨境电商运营</a></li><li><a href="scenarios.html?category=%E4%BE%9B%E5%BA%94%E9%93%BE%E4%B8%8E%E5%BA%93%E5%AD%98#library">供应链与库存</a></li><li><a href="scenarios.html?category=%E4%BA%A7%E5%93%81%E5%BC%80%E5%8F%91%E4%B8%8E%E4%B8%8A%E6%96%B0#library">产品开发与上新</a></li><li><a href="scenarios.html?category=%E9%94%80%E5%94%AE%E3%80%81%E8%AE%A2%E5%8D%95%E4%B8%8E%E8%B4%A2%E5%8A%A1#library">销售、订单与财务</a></li><li><a href="scenarios.html?category=%E4%BC%81%E4%B8%9A%E5%8D%8F%E5%90%8C%E4%B8%8E%E6%B5%81%E7%A8%8B#library">企业协同与流程</a></li><li><a href="scenarios.html?category=%E7%BB%8F%E8%90%A5%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%86%B3%E7%AD%96#library">经营数据与决策</a></li><li><a href="scenarios.html?category=%E5%86%85%E5%AE%B9%E8%90%A5%E9%94%80%E4%B8%8E%E6%8A%95%E6%94%BE#library">内容营销与投放</a></li></ul></div></section></div><div><section><h3>交付案例</h3><div><ul><li><a href="cases.html">全部交付案例</a></li><li><a href="cases.html?category=%E5%86%85%E5%AE%B9%E8%90%A5%E9%94%80#library">内容营销</a></li><li><a href="cases.html?category=%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86#library">跨境电商</a></li><li><a href="cases.html?category=%E5%A4%96%E8%B4%B8%E7%89%A9%E6%B5%81#library">外贸物流</a></li><li><a href="cases.html?category=%E4%BA%A7%E5%93%81%E5%BC%80%E5%8F%91#library">产品开发</a></li><li><a href="cases.html?category=%E7%BB%8F%E8%90%A5%E7%AE%A1%E7%90%86#library">经营管理</a></li></ul></div></section></div><div><section><h3>合作伙伴</h3><div><ul><li><a href="about.html#network">战略合作方</a></li><li><a href="mwdc.html">铭文鼎成</a></li><li><a href="danyuan.html">丹元智能</a></li><li><a href="duchi.html">渡赤 AI</a></li><li><a href="about.html#waytoagi">WaytoAGI 苏州 OPC 社区</a></li><li><a href="manhu.html">曼狐科技</a></li><li><a href="about.html#partners">合作方式</a></li><li><a href="about.html#city-partner">城市伙伴合作</a></li></ul></div></section></div><div><section><h3>关于半山会</h3><div><ul><li><a href="index.html">首页</a></li><li><a href="about.html">公司介绍</a></li><li><a href="about.html#team">关于团队</a></li></ul></div></section><section><h3>联系我们</h3><div><ul><li><a href="contact.html">预约咨询</a></li><li><a href="contact.html#inquiry">企业 AI 需求问卷</a></li><li><a href="contact.html#wechat">微信联系</a></li></ul></div></section></div></div><div class="signature"><span>杭州向量共生科技有限公司</span><a href="tel:18814772880">188 1477 2880</a></div></footer></body></html>

@@ -17,6 +17,28 @@
     menu.textContent = open ? '关闭菜单' : '菜单'
   }
   nav.querySelectorAll('a').forEach((link,i)=>link.style.setProperty('--order',i))
+  // A single marker can change direction without restarting at the active link.
+  const links=Array.from(nav.querySelectorAll('a'))
+  const current=nav.querySelector('[aria-current]')
+  function point(link){
+    const show=desktop.matches && link && (document.body.classList.contains('index') || link!==links[links.length-1])
+    if(show){
+      nav.style.setProperty('--nav-x',link.offsetLeft+'px')
+      nav.style.setProperty('--nav-w',link.offsetWidth+'px')
+    }
+    nav.classList.toggle('pointing',Boolean(show))
+  }
+  function reset(){point(current)}
+  links.forEach(link=>{
+    link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')point(link)})
+    link.addEventListener('focus',()=>point(link))
+  })
+  nav.addEventListener('pointerleave',reset)
+  nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))reset()})
+  window.addEventListener('pageshow',reset)
+  window.addEventListener('resize',reset)
+  if(window.ResizeObserver)new ResizeObserver(reset).observe(nav)
+  reset()
   menu.addEventListener('click',()=>toggle(!nav.classList.contains('open')))
   dimmer.addEventListener('click',()=>toggle(false))
   nav.addEventListener('click',e=>{
@@ -76,14 +98,14 @@
         observer.unobserve(target)
         if (reduced.matches || boundingClientRect.top<64 || target.matches(':target') || target.contains(document.activeElement)) continue
         const animation=target.animate(
-          [{opacity:.1,transform:'translateY(22px)'},{opacity:1,transform:'none'}],
+          [{opacity:.26,transform:'translateY(15px)'},{opacity:1,transform:'none'}],
           {easing,duration:750,delay:Math.min(order++,4)*45,fill:'backwards'})
         active.add(animation)
         animation.onfinish=animation.oncancel=()=>active.delete(animation)
       }
     },{rootMargin:'0px 0px 24px 0px'})
-    for (const el of document.querySelectorAll('.explore>h2,.directory a,.service,.stages article,.roles>div,.team>h2,.profile,.partnership,.inquiry,.connect,.partner .services>div,.partner .faq')) {
-      if (el.getBoundingClientRect().top>=innerHeight*.88) observer.observe(el)
+    for (const el of document.querySelectorAll('.service,.stages article,.roles>div,.team>h2,.profile,.partnership,.inquiry,.connect,.partner .services>div,.partner .faq')) {
+      if (el.getBoundingClientRect().top>=innerHeight) observer.observe(el)
     }
     if (reduced.addEventListener) reduced.addEventListener('change',()=>{
       update()
@@ -93,4 +115,78 @@
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true})
   else init()
+})()
+
+;(() => {
+  function setupDirectory() {
+    const directory = document.querySelector('.sitemap')
+    if (!directory) return
+    directory.querySelectorAll('section').forEach((section,i)=>{
+      const title=section.querySelector('h3')
+      const panel=title.nextElementSibling
+      const label=document.createElement('span')
+      const button=document.createElement('button')
+      panel.id='footer-links-'+i
+      button.type='button'
+      button.setAttribute('aria-controls',panel.id)
+      button.setAttribute('aria-expanded','false')
+      label.textContent=button.textContent=title.textContent
+      title.textContent=''
+      title.append(label,button)
+      button.onclick=()=>{
+        const open=section.classList.toggle('expanded')
+        button.setAttribute('aria-expanded',String(open))
+      }
+    })
+    directory.classList.add('ready')
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupDirectory,{once:true})
+  else setupDirectory()
+})()
+
+// A stale CDN edge may receive the manifest before the HTML. Check both.
+;(() => {
+  const current=document.querySelector('meta[name="site-version"]')?.content
+  if (!current || !/^https?:$/.test(location.protocol) || !window.fetch) return
+  const local=location.hostname==='127.0.0.1' || location.hostname==='localhost'
+  let checking=false
+  async function check(){
+    if(checking || document.hidden || !navigator.onLine || document.querySelector('dialog[open],input:focus,textarea:focus,[contenteditable]:focus'))return
+    checking=true
+    const controller=window.AbortController && new AbortController()
+    const timer=setTimeout(()=>controller && controller.abort(),10000)
+    const opts={cache:'no-store',signal:controller ? controller.signal : undefined}
+    try{
+      const response=await fetch('version.json?t='+Math.floor(Date.now()/(local?1000:30000)),opts)
+      if(!response.ok)return
+      const {version}=await response.json()
+      if(version===current || !/^[a-f0-9]{16}$/.test(version))return
+      const url=new URL(location.href)
+      url.searchParams.set('_v',version)
+      const page=await fetch(url,opts)
+      if(!page.ok || !(await page.text()).includes('<meta name="site-version" content="'+version+'">'))return
+      if(document.hidden || document.querySelector('dialog[open],input:focus,textarea:focus,[contenteditable]:focus'))return
+      const key='site-refresh:'+location.pathname
+      if(Date.now()-Number(sessionStorage.getItem(key))<(local?1000:60000))return
+      sessionStorage.setItem(key,String(Date.now()))
+      if(!location.hash)sessionStorage.setItem(key+':scroll',JSON.stringify([url.href,scrollY]))
+      location.replace(url)
+    }catch(e){ /* Keep the current page usable offline. */ }
+    finally{ clearTimeout(timer);checking=false }
+  }
+  const url=new URL(location.href)
+  if(url.searchParams.get('_v')===current){
+    try{
+      const key='site-refresh:'+location.pathname+':scroll'
+      const [href,y]=JSON.parse(sessionStorage.getItem(key)||'[]')
+      sessionStorage.removeItem(key)
+      if(href===url.href)window.addEventListener('load',()=>scrollTo(0,y),{once:true})
+    }catch(e){}
+    url.searchParams.delete('_v')
+    history.replaceState(history.state,'',url)
+  }
+  setInterval(check,local?1200:30000)
+  document.addEventListener('visibilitychange',check)
+  window.addEventListener('online',check)
+  window.addEventListener('pageshow',event=>{if(event.persisted)check()})
 })()
